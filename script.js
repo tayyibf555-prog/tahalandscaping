@@ -25,12 +25,21 @@ document.addEventListener('keydown', (event) => {
 });
 
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 980 && header.classList.contains('open')) {
+  if (window.innerWidth > 1200 && header.classList.contains('open')) {
     header.classList.remove('open');
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.setAttribute('aria-label', 'Open navigation');
   }
 });
+
+const resetHorizontalPosition = () => {
+  document.documentElement.scrollLeft = 0;
+  document.body.scrollLeft = 0;
+};
+
+window.addEventListener('load', resetHorizontalPosition);
+window.addEventListener('hashchange', () => requestAnimationFrame(resetHorizontalPosition));
+window.addEventListener('scroll', resetHorizontalPosition, { passive: true });
 
 const servicePhoto = document.querySelector('#service-photo');
 document.querySelectorAll('.service-item').forEach((button) => {
