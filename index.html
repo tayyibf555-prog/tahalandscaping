@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <header class="site-header" id="top">
@@ -26,7 +26,11 @@
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-image" src="assets/greenscape-hero.png" alt="A beautifully landscaped modern home at dusk">
+      <picture class="hero-picture">
+        <source media="(max-width: 720px)" srcset="assets/greenscape-hero-960.jpg">
+        <source srcset="assets/greenscape-hero-1600.jpg">
+        <img class="hero-image" src="assets/greenscape-hero-1600.jpg" alt="A beautifully landscaped modern home at dusk" fetchpriority="high" decoding="async">
+      </picture>
       <div class="hero-shade"></div>
       <div class="hero-copy">
         <div class="social-proof"><div class="avatar-stack" aria-hidden="true"><span>AM</span><span>JR</span><span>SK</span><span>+</span></div><p>Trusted by 1,500+ homeowners</p></div>
@@ -68,15 +72,15 @@
       </div>
       <div class="employee-grid">
         <article class="employee-card featured-employee employee-01">
-          <div class="employee-visual"><img src="assets/employee-01.jpg" alt="Taha Arbab, GreenScape owner"></div>
+          <div class="employee-visual"><img src="assets/employee-gardener-01.jpg" alt="Taha Arbab pruning a garden hedge" loading="lazy" decoding="async"></div>
           <div class="employee-info"><div><span>01</span><h3>Taha Arbab</h3><p>Founder &amp; Owner</p></div><span class="employee-arrow">↗</span></div>
         </article>
         <article class="employee-card employee-02">
-          <div class="employee-visual"><img src="assets/employee-02.jpg" alt="Ibaad Ahsan, GreenScape team member"></div>
+          <div class="employee-visual"><img src="assets/employee-gardener-02.jpg" alt="Ibaad Ahsan planting a flowering shrub" loading="lazy" decoding="async"></div>
           <div class="employee-info"><div><span>02</span><h3>Ibaad Ahsan</h3><p>Gyat Specialist</p></div><span class="employee-arrow">↗</span></div>
         </article>
         <article class="employee-card employee-03">
-          <div class="employee-visual"><img src="assets/employee-03.jpg" alt="Borma, GreenScape team member"></div>
+          <div class="employee-visual"><img src="assets/employee-gardener-03.jpg" alt="Borma raking mulch in a garden" loading="lazy" decoding="async"></div>
           <div class="employee-info"><div><span>03</span><h3>Borma</h3><p>Team Member</p></div><span class="employee-arrow">↗</span></div>
         </article>
       </div>
@@ -102,7 +106,7 @@
     <section class="process section-pad" id="work">
       <div class="centered-heading"><span class="eyebrow">✦ OUR PROCESS</span><h2>Built on a Simple, Proven Process</h2><p>We make landscaping easy and stress-free.</p></div>
       <div class="process-panel">
-        <img src="assets/greenscape-hero.png" alt="Green garden illuminated at dusk">
+        <img src="assets/greenscape-hero-1600.jpg" alt="Green garden illuminated at dusk" loading="lazy" decoding="async">
         <div class="process-shade"></div>
         <div class="process-steps">
           <article><div class="step-icon">♧</div><h3>Consult</h3><p>We listen to your ideas and assess your space.</p></article>
@@ -137,6 +141,6 @@
   </main>
 
   <footer><a class="brand footer-brand" href="#top"><svg class="brand-mark" viewBox="0 0 38 42" aria-hidden="true"><path d="M19 37V18M19 25C10 25 5 20 4 10c9 0 15 4 15 15ZM19 19C27 19 33 14 34 4c-9 1-14 6-15 15Z"/></svg><span><b>GreenScape</b><small>LANDSCAPES</small></span></a><p>Thoughtful landscapes. Beautifully built.</p><span>© 2026 GreenScape Landscapes</span></footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

@@ -4,13 +4,32 @@ const menuButton = document.querySelector('.menu-toggle');
 menuButton.addEventListener('click', () => {
   const isOpen = header.classList.toggle('open');
   menuButton.setAttribute('aria-expanded', String(isOpen));
+  menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
 });
 
 document.querySelectorAll('#site-nav a').forEach((link) => {
   link.addEventListener('click', () => {
     header.classList.remove('open');
     menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation');
   });
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && header.classList.contains('open')) {
+    header.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation');
+    menuButton.focus();
+  }
+});
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 980 && header.classList.contains('open')) {
+    header.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.setAttribute('aria-label', 'Open navigation');
+  }
 });
 
 const servicePhoto = document.querySelector('#service-photo');
